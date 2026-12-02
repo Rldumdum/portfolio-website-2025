@@ -24,7 +24,7 @@ const Projects = () => {
     {
       title: "Subject 74",
       description:
-        "An intelligent super-ai that can talk, write, and code.",
+        "An intelligent Super-AI that can talk, write, and code.",
       image: "./image/subject74.png",
       technologies: [
         "NextJs",
@@ -35,7 +35,7 @@ const Projects = () => {
         "LLM - Claude",
         "Vercel",
       ],
-      liveUrl: "https://subject74.vercel.app",
+      liveUrl: "https://subject-74.vercel.app",
       githubUrl: "https://github.com/Rldumdum/subject-74",
       featured: true,
       category: "AI / RAG",
