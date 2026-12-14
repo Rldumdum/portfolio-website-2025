@@ -9,6 +9,7 @@ import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import AiWidget from '@/components/AiWidget';
+import AutomationDemos from '@/components/AutomationDemos';
 
 const Index = () => {
   return (
@@ -20,6 +21,7 @@ const Index = () => {
       <About />
       <Skills />
       <Projects />
+      <AutomationDemos />
       {/* <Testimonials /> */}
       <Contact />
       <Footer />
