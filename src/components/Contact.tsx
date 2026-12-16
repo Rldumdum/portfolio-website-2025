@@ -4,7 +4,7 @@ import type { ChangeEvent, FormEvent } from 'react';
 
 // Get your key at https://web3forms.com using the Gmail address that should
 // receive the messages. This key is designed to be public.
-const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+const WEB3FORMS_ACCESS_KEY = '6bf70d16-d6e2-4b1d-93a2-69dda140e6e7'
 
 const emptyForm = { name: '', email: '', subject: '', message: '' };
 
