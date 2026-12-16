@@ -1,170 +1,105 @@
+import {
+  AudioLines,
+  MessageSquare,
+  Mic,
+  CalendarClock,
+  ListChecks,
+  NotebookPen,
+  Stethoscope,
+} from "lucide-react";
 
-"use client";
-
-const clientWork = {
-  title: "AI & Automation Solutions",
-  subtitle:
-    "A collection of AI-powered applications and automation systems developed for a single client engagement.",
-  description:
-    "Designed and developed intelligent solutions spanning customer support, voice assistance, scheduling, productivity, personal AI, and healthcare workflows.",
-
-  demos: [
+const AutomationDemos = () => {
+  const demos = [
     {
+      icon: <AudioLines className="text-blue-500" size={32} />,
       title: "Customer Support Agent V2",
       description:
-        "An interactive AI voice assistant with real-time conversation capabilities and natural language understanding.",
-      image: "/image/ai-demos/customer-support-v2.png",
+        "A voice assistant that holds real-time conversations in natural language.",
       category: "AI Voice",
     },
     {
+      icon: <MessageSquare className="text-green-500" size={32} />,
       title: "Customer Support Agent",
-      description:
-        "A conversational AI solution for customer support and interactive voice experiences.",
-      image: "/image/ai-demos/customer-support.png",
+      description: "Conversational customer support, including voice.",
       category: "Customer Support",
     },
     {
+      icon: <Mic className="text-purple-500" size={32} />,
       title: "AI Assistant Hub",
       description:
-        "A voice-controlled assistant interface with command recognition and intelligent responses.",
-      image: "/image/ai-demos/assistant-hub.png",
+        "A voice-controlled interface that recognizes commands and responds.",
       category: "AI Assistant",
     },
     {
+      icon: <CalendarClock className="text-orange-500" size={32} />,
       title: "VoiceScheduler AI",
       description:
-        "An intelligent scheduling assistant for managing appointments and calendars through natural conversations.",
-      image: "/image/ai-demos/voice-scheduler.png",
+        "Manages appointments and calendars through conversation.",
       category: "Scheduling",
     },
     {
+      icon: <ListChecks className="text-red-500" size={32} />,
       title: "AI-Powered Task Management",
-      description:
-        "An intelligent productivity application for organizing tasks, managing workflows, and simplifying daily operations.",
-      image: "/image/ai-demos/task-management.png",
+      description: "Organizes tasks and workflows for daily operations.",
       category: "Productivity",
     },
     {
+      icon: <NotebookPen className="text-yellow-500" size={32} />,
       title: "Journal AI Agent",
       description:
-        "An AI-powered journaling companion for capturing thoughts, organizing ideas, and generating meaningful insights.",
-      image: "/image/ai-demos/journal-agent.png",
+        "Captures thoughts, organizes ideas and draws insights from them.",
       category: "Personal AI",
     },
     {
+      icon: <Stethoscope className="text-teal-500" size={32} />,
       title: "AI Medical Triage",
       description:
-        "A conversational healthcare assistant designed to support preliminary patient triage and healthcare inquiries.",
-      image: "/image/ai-demos/medical-triage.png",
+        "Supports preliminary patient triage and healthcare inquiries.",
       category: "Healthcare",
     },
-  ],
-};
+  ];
 
-export default function AutomationDemos() {
   return (
-    <section
-      id="client-works"
-      className="bg-white py-24 px-6"
-    >
-      <div className="max-w-7xl mx-auto">
-
-        {/* Section Header */}
+    <section id="automationdemos" className="py-20 bg-white">
+      <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            Client Work
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            {clientWork.title}
-          </h1>
-
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            {clientWork.subtitle}
+          <h2 className="text-4xl font-bold text-gray-800 mb-6">
+            AI & Automation Solutions
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Seven AI applications built for a single client, covering support,
+            scheduling, productivity, journaling and healthcare.
           </p>
         </div>
 
-        {/* Client Engagement Overview */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <div className="bg-gray-50 border border-gray-100 rounded-2xl p-7 md:p-9">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
-                <span className="text-emerald-700 text-lg font-bold">
-                  AI
+        <ul className="max-w-4xl mx-auto border-y border-gray-200 divide-y divide-gray-200">
+          {demos.map((demo) => (
+            <li
+              key={demo.title}
+              className="flex items-start gap-5 py-7 sm:px-4 transition-colors hover:bg-gray-50"
+            >
+              <div className="shrink-0 pt-1">{demo.icon}</div>
+
+              <div className="flex-1 sm:flex sm:items-start sm:justify-between sm:gap-8">
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                    {demo.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    {demo.description}
+                  </p>
+                </div>
+
+                <span className="mt-2 sm:mt-1 inline-block shrink-0 text-sm text-gray-500 sm:w-36 sm:text-right">
+                  {demo.category}
                 </span>
               </div>
-
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">
-                  AI & Automation Development
-                </h2>
-                <p className="text-xs text-emerald-700 font-medium">
-                  Client Engagement
-                </p>
-              </div>
-            </div>
-
-            <p className="text-gray-600 text-sm leading-7">
-              {clientWork.description}
-            </p>
-          </div>
-        </div>
-
-        {/* Application Gallery */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Applications & Solutions
-          </h2>
-
-          <p className="text-gray-500 text-sm">
-            A closer look at the applications developed during this engagement.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {clientWork.demos.map((demo) => (
-            <article
-              key={demo.title}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-            >
-              {/* Application Screenshot */}
-              <div className="aspect-[16/9] overflow-hidden bg-gray-100">
-                <img
-                  src={demo.image}
-                  alt={`${demo.title} application screenshot`}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Application Details */}
-              <div className="p-7 flex flex-col flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {demo.title}
-                </h3>
-
-                <p className="text-sm text-gray-600 leading-7 mb-6 flex-1">
-                  {demo.description}
-                </p>
-
-                <div className="pt-4 border-t border-gray-100">
-                  <span className="inline-flex items-center bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-medium px-3 py-2 rounded-full">
-                    {demo.category}
-                  </span>
-                </div>
-              </div>
-            </article>
+            </li>
           ))}
-        </div>
-
-        {/* Footer */}
-        <div className="text-center mt-16">
-          <p className="text-sm text-gray-500">
-            Delivering practical AI solutions through intelligent automation and software development.
-          </p>
-        </div>
-
+        </ul>
       </div>
     </section>
   );
-}
+};
+
+export default AutomationDemos;
