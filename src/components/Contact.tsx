@@ -1,24 +1,52 @@
-
-import { Mail, MapPin, Phone, Send, Github, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Send, Github, Linkedin } from 'lucide-react';
 import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+
+// Get your key at https://web3forms.com using the Gmail address that should
+// receive the messages. This key is designed to be public.
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+const emptyForm = { name: '', email: '', subject: '', message: '' };
+
+type Status = 'idle' | 'sending' | 'success' | 'error';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [status, setStatus] = useState<Status>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
-    alert('Thank you for your message! I\'ll get back to you soon.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    // Hidden honeypot checkbox: real visitors never tick it, many bots do.
+    const botcheck = new FormData(e.currentTarget).has('botcheck');
+    setStatus('sending');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          from_name: 'Portfolio contact form',
+          botcheck,
+          ...formData
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed');
+      }
+      setStatus('success');
+      setFormData(emptyForm);
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setStatus('error');
+    }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -50,20 +78,12 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-gray-800">Email</p>
-                    <p className="text-gray-600">juelierldumdum@gmail.com</p>
+                    <a href="mailto:juelierldumdum@gmail.com" className="text-gray-600 hover:text-blue-600">
+                      juelierldumdum@gmail.com
+                    </a>
                   </div>
                 </div>
-                
-                {/* <div className="flex items-center">
-                  <div className="bg-green-100 p-3 rounded-xl mr-4">
-                    <Phone className="text-green-600" size={20} />
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-800">Phone</p>
-                    <p className="text-gray-600">+1 (555) 123-4567</p>
-                  </div>
-                </div> */}
-                
+
                 <div className="flex items-center">
                   <div className="bg-purple-100 p-3 rounded-xl mr-4">
                     <MapPin className="text-purple-600" size={20} />
@@ -83,6 +103,7 @@ const Contact = () => {
                   href="https://github.com/Rldumdum" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label="GitHub"
                   className="bg-gray-100 p-3 rounded-xl hover:bg-gray-200 transition-colors"
                 >
                   <Github className="text-gray-700" size={20} />
@@ -91,6 +112,7 @@ const Contact = () => {
                   href="https://www.linkedin.com/in/rldumdum/" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="bg-blue-100 p-3 rounded-xl hover:bg-blue-200 transition-colors"
                 >
                   <Linkedin className="text-blue-700" size={20} />
@@ -102,7 +124,7 @@ const Contact = () => {
               <h4 className="font-semibold text-gray-800 mb-2">Quick Response Time</h4>
               <p className="text-gray-600 text-sm">
                 I typically respond to all inquiries within 24 hours. For urgent projects, 
-                feel free to call me directly.
+                mark your subject line as urgent.
               </p>
             </div>
           </div>
@@ -110,6 +132,8 @@ const Contact = () => {
           {/* Contact Form */}
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
             <form onSubmit={handleSubmit} className="space-y-6">
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -177,11 +201,23 @@ const Contact = () => {
               
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-blue-700 transition-all duration-300 hover:scale-105 flex items-center justify-center group"
+                disabled={status === 'sending'}
+                className="w-full bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-blue-700 transition-all duration-300 hover:scale-105 flex items-center justify-center group disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
-                Send Message
+                {status === 'sending' ? 'Sending...' : 'Send Message'}
                 <Send size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
+
+              <p role="status" aria-live="polite" className="text-sm text-center">
+                {status === 'success' && (
+                  <span className="text-green-700">Message sent. I'll get back to you soon.</span>
+                )}
+                {status === 'error' && (
+                  <span className="text-red-600">
+                    Your message wasn't sent. Please try again or email juelierldumdum@gmail.com.
+                  </span>
+                )}
+              </p>
             </form>
           </div>
         </div>
